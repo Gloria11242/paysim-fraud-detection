@@ -16,33 +16,47 @@ Exploratory plots are written by `scripts/03_exploratory_data_analysis.py`. Post
 
 ## Evaluation and interpretation
 
-Gradient Boosting was selected based on its validation PR-AUC of 0.7851, outperforming logistic regression (0.1603), decision tree (0.6706), and random forest (0.7053).
+Gradient Boosting was selected as the final model based on its highest validation Precision-Recall Area Under the Curve (PR-AUC) among the models evaluated.
 
-A classification threshold of 0.9902 was selected using the validation set, targeting a minimum precision of 80%. This threshold was then frozen and applied to the test set.
+The classification threshold was selected using the validation set, with a minimum precision target of 80%, and then held fixed for final test evaluation.
 
-At the selected threshold, the model achieved:
+At the selected threshold of **0.9902**, the model achieved the following test results:
 
-- Accuracy: 99.88%
-- Precision: 93.97%
-- Recall: 75.42%
-- F1-score: 83.68%
-- ROC-AUC: 99.88%
-- PR-AUC: 90.47%
+| Metric | Test result |
+|---|---:|
+| Accuracy | 99.88% |
+| Precision | 93.97% |
+| Recall | 75.42% |
+| F1-score | 83.68% |
+| ROC-AUC | 99.88% |
+| PR-AUC | 90.47% |
 
-The test confusion matrix recorded 3,023 true positives, 985 false negatives, 194 false positives, and 950,191 true negatives.
+The test confusion matrix contained 950,191 true negatives, 3,023 true positives, 194 false positives and 985 false negatives.
 
-At the default threshold of 0.5, recall increased to 98.03%, but precision decreased to 20.55%. This illustrates the trade-off between detecting more fraud cases and limiting false alerts. Threshold selection should therefore reflect investigation capacity and the relative costs of missed fraud and false positives.
+These results indicate that the model identified approximately 75% of labelled fraudulent transactions in the test period, while approximately 94% of transactions flagged by the model were labelled as fraudulent. The selected threshold reflects a precision-oriented operating point; a lower threshold would capture more fraud cases but generate more false alerts.
 
-Feature importance identified `oldbalanceOrg`, `amount`, and `type` as the three most influential features in the fitted model. These scores describe model reliance under the importance method used; they do not establish causal relationships.
+The evaluation should be interpreted cautiously. Fraud prevalence differs substantially between the validation and test periods. In addition, some account identifiers occur across the chronological data splits. Therefore, the test results do not represent an account-independent assessment. Account-held-out evaluation and further temporal validation are recommended before any operational use.
 
-The evaluation has important limitations. Fraud prevalence differs substantially between the validation period (562 fraud cases) and test period (4,008 fraud cases). In addition, account overlap exists across the transaction-level splits: 1,898 accounts in the test set were also present in training. Consequently, the test results should not be interpreted as account-independent performance or as a reliable estimate of deployment performance.
+Feature importance is available in `results/feature_importance.csv`. These values indicate model reliance, not causal relationships or explanations of individual predictions. SHAP-based explanations have not been implemented.
 
-The model has not been validated on real institutional banking data. Its scores are not calibrated probabilities, and the selected threshold is based on this synthetic validation period. Account-held-out evaluation, temporal drift analysis, probability calibration, institution-specific validation, and assessment against operational alert-capacity and cost requirements are necessary before any deployment consideration.
+
 
 ## Limitations and recommendations
 
-This project uses synthetic transaction data and simulator-generated fraud labels. Its results should not be assumed to generalise to real banking environments. Transaction-level splits also contain account overlap, and temporal differences in fraud prevalence may affect evaluation. The selected threshold is based on a synthetic validation period, and model scores have not been calibrated as probabilities.
+Several limitations should be considered before interpreting these results or applying the model in a real financial institution.
 
-Before operational use, further work should include account-held-out evaluation, temporal drift analysis, probability calibration, validation against institution-specific outcomes, and assessment of model risk, fairness, investigation costs and alert-handling capacity.
+1. **Synthetic dataset:** PaySim is a synthetic mobile money dataset. Its transaction patterns and fraud labels may not fully represent real-world banking behaviour.
 
-The model should be treated as an investigation-support tool, not as proof of criminal activity.
+2. **Class imbalance:** Fraudulent transactions represent a very small proportion of the dataset. Accuracy alone is therefore insufficient for assessing model performance.
+
+3. **Account overlap:** Some account identifiers occur across the chronological training, validation and test periods. This means the test evaluation is not account-independent. Account-held-out evaluation is recommended to assess generalisation to previously unseen accounts.
+
+4. **Temporal variation:** Fraud prevalence differs between validation and test periods. Model performance and threshold effectiveness may change as transaction patterns evolve.
+
+5. **Threshold limitations:** The selected threshold was optimised against a validation precision target. It is not a calibrated probability or a universally optimal operational threshold.
+
+6. **Operational constraints:** The model has not been tested against real institutional transaction data, investigation capacity, operational costs or live processing requirements.
+
+Before deployment, further work should include account-held-out validation, temporal drift monitoring, probability calibration, fairness assessment, explainability analysis and evaluation against institution-specific outcomes and alert-capacity requirements.
+
+The model should be treated as a decision-support tool for prioritising transactions for investigation, not as proof of fraudulent activity.
