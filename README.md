@@ -79,7 +79,10 @@ These results reflect a synthetic dataset and should not be interpreted as evide
 - Imbalanced classification
 - Machine learning model evaluation
 - Financial data analytics
-- Model validation and reliability## Exploratory Data Analysis
+- Model validation and reliability
+-
+-
+- ## Exploratory Data Analysis
 
 The analysis examined transaction distributions, fraud prevalence, transaction types, and relationships between numerical variables.
 
