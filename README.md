@@ -42,15 +42,36 @@ Gradient boosting was selected following validation-based model comparison using
 
 The project placed particular emphasis on the challenges of class imbalance and the importance of evaluating fraud detection models beyond accuracy.
 
-## Evaluation Considerations
+## Model Evaluation
 
-Key evaluation considerations included:
+Gradient Boosting was selected based on its highest validation Precision-Recall AUC (PR-AUC).
 
-- Precision
-- Recall
-- Precision-Recall AUC
-- False positives and false negatives
-- Data leakage prevention
+The classification threshold was selected using the validation set, targeting a minimum precision of 80%, and then held fixed for final test evaluation.
+
+### Test Set Performance
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 99.88% |
+| Precision | 93.97% |
+| Recall | 75.42% |
+| F1-score | 83.68% |
+| ROC-AUC | 99.88% |
+| PR-AUC | 90.47% |
+
+**Selected classification threshold:** 0.9902
+
+At this threshold, the model identified 3,023 fraudulent transactions, missed 985 fraudulent transactions and generated 194 false-positive alerts.
+
+### Evaluation Considerations
+
+- Precision and recall were prioritised because the dataset is highly imbalanced.
+- PR-AUC was used for model comparison.
+- The classification threshold was selected using validation data, not the test set.
+- Potential data leakage was considered when selecting model features.
+- Account overlap across temporal data splits remains a limitation. Further account-held-out evaluation is required before considering real-world deployment.
+
+These results reflect a synthetic dataset and should not be interpreted as evidence of performance in a real financial institution.
 
 ## Key Learning Areas
 
