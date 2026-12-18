@@ -58,7 +58,45 @@ Key evaluation considerations included:
 - Imbalanced classification
 - Machine learning model evaluation
 - Financial data analytics
-- Model validation and reliability
+- Model validation and reliability## Exploratory Data Analysis
+
+The analysis examined transaction distributions, fraud prevalence, transaction types, and relationships between numerical variables.
+
+### Visualisations
+
+**1. Class Distribution**
+
+![Class Distribution](visualisations/class_distribution.png)
+
+**2. Fraud Rate by Transaction Type**
+
+![Fraud Rate by Type](visualisations/fraud_rate_by_type.png)
+
+**3. Transaction Amount Distribution**
+
+![Amount Distribution](visualisations/amount_distribution.png)
+
+**4. Transaction Types**
+
+![Transaction Types](visualisations/transaction_types.png)
+
+**5. Numeric Relationships**
+
+![Numeric Relationships](visualisations/numeric_relationships.png)
+
+**6. Origin Balance Changes**
+
+![Origin Balance Change](visualisations/origin_balance_change.png)
+
+**7. Transactions Over Time**
+
+![Transactions Over Time](visualisations/transactions_over_time.png)
+
+### Technical Report
+
+For the complete methodology, data quality assessment, model evaluation, findings, and limitations, see the [Technical Project Report](technical_report.md).
+
+
 
 ## Author
 
